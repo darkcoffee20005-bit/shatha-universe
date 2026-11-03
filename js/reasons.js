@@ -1,8 +1,8 @@
 /**
  * Planet of "Why I love you".
  * One big glowing heart: each tap answers "ليش تحبني؟" with a reason she
- * hasn't seen yet (random order, no repeats until all are seen). A small
- * constellation of dots lights up as reasons are discovered.
+ * hasn't seen yet (random order, no repeats until all are seen). No numbers
+ * are shown: a small sky of stars lights up as reasons are discovered.
  */
 import { $, fill, h, prefersReducedMotion } from './utils.js';
 import { burstFrom } from './fx.js';
@@ -17,7 +17,6 @@ export function createReasons(ctx) {
   const askBtn = $('#reasons-ask');
   const askLabel = $('#reasons-ask-label');
   const card = $('#reason-card');
-  const label = $('#reason-label');
   const text = $('#reason-text');
   const sky = $('#reasons-sky');
   const progress = $('#reasons-progress');
@@ -43,7 +42,6 @@ export function createReasons(ctx) {
     const index = pickIndex();
     lastIndex = index;
 
-    label.textContent = fill(t('reasonLabel'), { n: num(index + 1), total: num(reasons.length) });
     text.textContent = reasons[index];
     card.hidden = false;
     // Restart the reveal animation for every new reason.
@@ -75,7 +73,7 @@ export function createReasons(ctx) {
 
     if (count >= config.reasonsToComplete) {
       if (store.complete('reasons')) ctx.celebrate('reasons');
-      const message = count === reasons.length ? t('reasonsAll') : fill(t('reasonsComplete'), { n: num(count) });
+      const message = t(count === reasons.length ? 'reasonsAll' : 'reasonsComplete');
       showCompletion(completion, message, t('backToGalaxy'));
     } else {
       completion.hidden = true;

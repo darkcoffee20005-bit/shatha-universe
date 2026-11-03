@@ -1300,14 +1300,14 @@ body[data-view="final"] .toast { bottom: calc(84px + var(--safe-bottom)); }
   max-width: 300px;
   margin: 1.4rem auto 0;
 }
+.reasons__sky { gap: 10px 12px; max-width: 320px; }
 .reasons__dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: rgba(205, 179, 255, 0.22);
-  transition: background-color 0.6s, box-shadow 0.6s, transform 0.6s var(--ease-out);
+  width: 13px; height: 13px;
+  background: rgba(205, 179, 255, 0.2);
+  clip-path: polygon(50% 0, 61% 38%, 100% 38%, 68% 61%, 80% 100%, 50% 76%, 20% 100%, 32% 61%, 0 38%, 39% 38%);
+  transition: background-color 0.6s, transform 0.6s var(--ease-out);
 }
 .reasons__dot.is-lit {
-  background: var(--cream);
-  box-shadow: 0 0 8px rgba(255, 198, 225, 0.9);
-  transform: scale(1.15);
+  background: radial-gradient(circle, #fff 0%, var(--cream) 45%, var(--pink) 100%);
+  transform: scale(1.25);
 }
