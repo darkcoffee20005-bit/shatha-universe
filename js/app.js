@@ -15,6 +15,7 @@ import { createGalaxy } from './galaxy.js';
 import { createMemories } from './memories.js';
 import { createLittleThings } from './little-things.js';
 import { createLetters } from './letters.js';
+import { createReasons } from './reasons.js';
 import { createGame } from './game.js';
 import { createFinale } from './finale.js';
 
@@ -24,6 +25,7 @@ const ROUTES = {
   memories: 'memories',
   littleThings: 'little-things',
   letters: 'letters',
+  reasons: 'why-i-love-you',
   game: 'catch-a-star',
   final: 'final-star',
 };
@@ -105,6 +107,7 @@ function init() {
     memories: createMemories(ctx),
     littleThings: createLittleThings(ctx),
     letters: createLetters(ctx),
+    reasons: createReasons(ctx),
     game: createGame(ctx),
     final: createFinale(ctx),
   };

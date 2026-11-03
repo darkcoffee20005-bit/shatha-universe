@@ -4,7 +4,7 @@
 
 /* Very small phones (≤ 360px) */
 @media (max-width: 360px) {
-  .galaxy__map { --orb: 58px; min-height: 580px; }
+  .galaxy__map { --orb: 56px; min-height: 700px; }
   .planet__title { font-size: 0.92rem; }
   .things { gap: 10px; }
   .thing__light { min-height: 108px; }
@@ -28,7 +28,7 @@
     height: calc(var(--vh-full) - 250px);
     max-height: 620px;
   }
-  .planet { max-width: 22vw; }
+  .planet { max-width: 15vw; }
 }
 
 /* Desktop */

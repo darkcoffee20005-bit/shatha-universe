@@ -184,6 +184,48 @@ const SECRET_LETTERS = [
   },
 ];
 
+/* ── 5b. Reasons (Planet of “Why I love you”) ────────────────────
+ * One reason per tap, never repeating until all are seen.
+ * The world counts as discovered after REASONS_TO_COMPLETE reasons. */
+const REASONS_TO_COMPLETE = 10;
+const REASONS = [
+  'لأن ضحكتج وحدها تگدر تغيّر يومي كله.',
+  'لأن عيونج بيهن عالم أحب أضيع بيه.',
+  'لأن صوتج من الأشياء اللي مستحيل أمل منها.',
+  'لأن أحب تفاصيلج، حتى الصغيرة اللي يمكن إنتِ ما تنتبهيلها.',
+  'لأن وياج أحس الدنيا أهدأ.',
+  'لأن أحب عفويتج من تكونين على طبيعتج.',
+  'لأن حتى أبسط سوالفج أحب أسمعها.',
+  'لأن أحب من تدللين عليّ.',
+  'لأن زعلج يهمني أكثر مما تتخيلين.',
+  'لأن أحب غيرتج، حتى لو ما أعترف.',
+  'لأن وجودج وحده كافي يخليني أبتسم.',
+  'لأن أحب طريقة تفكيرج، حتى باختلافنا.',
+  'لأن إنتِ أول شخص يجي ببالي من يصير شي حلو.',
+  'لأن أحب أشاركج تفاصيل يومي مهما كانت بسيطة.',
+  'لأن وياج ما أحتاج أمثّل أو أتظاهر.',
+  'لأن أحب من تحچين بحماس عن شي تحبيه.',
+  'لأن عندج قدرة تخلين اللحظات العادية مميزة.',
+  'لأن أحب اهتمامج بالتفاصيل الصغيرة.',
+  'لأن حتى سكوتج أحبه.',
+  'لأن أحب أشوفج تضحكين، وأكون آني السبب.',
+  'لأن وجودج بحياتي مو شي عادي.',
+  'لأن كل مرة أشوفج أحس إني محظوظ.',
+  'لأن أحب طفولتج وعنادج ودلالج.',
+  'لأن مهما أحچي وياج، أحس بعدني عندي حچي هواية.',
+  'لأن أحب أحلامج، وأتمنى أكون جزء من تحقيقها.',
+  'لأن إنتِ الشخص اللي أريد أحچيله عن كلشي.',
+  'لأن أحب تفاصيل وجهج، حتى من تكونين مو منتبهة.',
+  'لأن من أفكر بالمستقبل، أتمنى أشوفج بيه.',
+  'لأن ما أريد يوم يمر بدون ما أطمن عليج.',
+  'لأن ببساطة، لو يرجع بيّ الزمن وأختار من جديد، راح أختارج إنتِ. ❤️',
+  'لأن حتى المسافة ما تگدر تغيّر مكانج بگلبي.',
+  'لأن أحب أستفزج بس حتى أشوف ضحكتج 😂',
+  'لأن إنتِ أحلى صدفة صارت بحياتي.',
+  'لأن أحب من تناديني باسمي.',
+  'لأن ما عندي سبب واحد أحبج علموده… عندي ألف سبب، وكل يوم أكتشف غيرهن. 💗',
+];
+
 /* ── 6. Optional photos & music ─────────────────────────────────── */
 const PHOTO_PATHS = {
   final: '', // e.g. 'assets/images/us.jpg' — shown in the final reveal
@@ -202,6 +244,7 @@ const PLANETS = {
   memories: { title: 'كوكب الذكريات', description: 'كل نجمة بيه لحظة ما أريدها تنتسى.' },
   littleThings: { title: 'كوكب الأشياء الصغيرة', description: 'التفاصيل اللي يمكن ما تنتبهيلها… بس آني انتبهتلها.' },
   letters: { title: 'كوكب الرسائل السرية', description: 'ثلاث رسائل مختومة، كل وحدة إلها وقتها.' },
+  reasons: { title: 'كوكب ليش أحبج', description: 'كل ضغطة… سبب جديد.' },
   game: { title: 'اصطادي نجمة', description: 'لعبة صغيرة… وجايزتها كلام من گلبي.' },
   final: { title: 'النجمة الأخيرة', description: 'آخر محطة بالرحلة.' },
 };
@@ -223,6 +266,8 @@ export const CONFIG = {
   memories: MEMORIES,
   littleThings: LITTLE_THINGS,
   letters: SECRET_LETTERS,
+  reasons: REASONS,
+  reasonsToComplete: REASONS_TO_COMPLETE,
   photos: PHOTO_PATHS,
   music: MUSIC,
   planets: PLANETS,
@@ -270,6 +315,13 @@ export const UI_STRINGS = {
     letterOpened: 'انفتحت ✓',
     letterSealed: 'مختومة',
     lettersComplete: 'كل الرسائل انقرت ✦',
+    reasonsHint: 'سأليني «ليش تحبني؟»… وكل مرة راح تعرفين سبب جديد.',
+    reasonsAsk: 'ليش تحبني؟ 💗',
+    reasonsAgain: 'وليش بعد؟ 💗',
+    reasonLabel: 'سبب {n} من {total}',
+    reasonsProgress: 'اكتشفتي {n} من {total} سبب',
+    reasonsComplete: '{n} أسباب… بس هذا مو كلشي، كمّلي ✦',
+    reasonsAll: 'اكتشفتيهن كلهن… بس الحقيقة، كل يوم يزيدن 💗',
     gameRulesTitle: 'اصطادي خمس نجوم',
     gameRules: 'عندج {seconds} ثانية تجمعين بيها {total} نجوم. اضغطي على النجمة حتى تصيدينها.',
     gameKeyboardHint: 'بالكيبورد: Tab للتنقّل و Enter للصيد.',
@@ -334,6 +386,13 @@ export const UI_STRINGS = {
     letterOpened: 'Opened ✓',
     letterSealed: 'Sealed',
     lettersComplete: 'Every letter has been read ✦',
+    reasonsHint: 'Ask “Why do you love me?”… and get a new reason every time.',
+    reasonsAsk: 'Why do you love me? 💗',
+    reasonsAgain: 'Why else? 💗',
+    reasonLabel: 'Reason {n} of {total}',
+    reasonsProgress: '{n} of {total} reasons discovered',
+    reasonsComplete: '{n} reasons… and that’s not all, keep going ✦',
+    reasonsAll: 'You found them all… but honestly, there are more every day 💗',
     gameRulesTitle: 'Catch five stars',
     gameRules: 'You have {seconds} seconds to catch {total} stars. Tap a star to catch it.',
     gameKeyboardHint: 'Keyboard: Tab to move, Enter to catch.',

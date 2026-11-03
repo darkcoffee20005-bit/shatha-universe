@@ -133,6 +133,41 @@
       </div>
     </section>
 
+    <!-- ═════════════ 5b. Planet of "Why I love you" ═════════════ -->
+    <section class="view view--planet view--reasons" id="view-reasons" data-view="reasons" aria-labelledby="reasons-title" hidden>
+      <header class="view-header">
+        <button class="btn btn--back" type="button" data-action="back">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none"/></svg>
+          <span data-i18n="back"></span>
+        </button>
+      </header>
+      <div class="planet-view reasons">
+        <h1 class="planet-view__title" id="reasons-title" tabindex="-1" data-planet-title="reasons"></h1>
+        <p class="planet-view__intro" data-i18n="reasonsHint"></p>
+        <button class="reasons__heart" id="reasons-ask" type="button">
+          <svg class="reasons__heart-icon" viewBox="0 0 32 29" aria-hidden="true">
+            <defs>
+              <radialGradient id="reasons-heart-fill" cx="35%" cy="30%" r="80%">
+                <stop offset="0" stop-color="#FFF3F8"/>
+                <stop offset=".35" stop-color="#FFC6E1"/>
+                <stop offset=".8" stop-color="#C2457E"/>
+                <stop offset="1" stop-color="#6B1E4A"/>
+              </radialGradient>
+            </defs>
+            <path d="M16 28.5C6.5 21.6 1 16.3 1 9.6 1 4.8 4.7 1 9.3 1c2.8 0 5.3 1.4 6.7 3.6C17.4 2.4 19.9 1 22.7 1 27.3 1 31 4.8 31 9.6c0 6.7-5.5 12-15 18.9z" fill="url(#reasons-heart-fill)"/>
+          </svg>
+          <span class="reasons__ask-label" id="reasons-ask-label"></span>
+        </button>
+        <article class="reason-card" id="reason-card" aria-live="polite" hidden>
+          <p class="reason-card__label" id="reason-label"></p>
+          <p class="reason-card__text" id="reason-text"></p>
+        </article>
+        <ol class="reasons__sky" id="reasons-sky" aria-hidden="true"></ol>
+        <p class="planet-view__progress" id="reasons-progress" aria-live="polite"></p>
+        <div class="completion" id="reasons-complete" hidden></div>
+      </div>
+    </section>
+
     <!-- ═════════════ 6. Catch-a-Star ═════════════ -->
     <section class="view view--planet view--game" id="view-game" data-view="game" aria-labelledby="game-title" hidden>
       <header class="view-header">

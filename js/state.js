@@ -6,19 +6,20 @@
  * localStorage is only a convenience — never a security mechanism.
  */
 
-export const PLANET_IDS = ['memories', 'littleThings', 'letters', 'game', 'final'];
+export const PLANET_IDS = ['memories', 'littleThings', 'letters', 'reasons', 'game', 'final'];
 
 /** Each world unlocks once the listed worlds are completed (a gentle linear journey). */
 export const UNLOCK_RULES = {
   memories: [],
   littleThings: ['memories'],
   letters: ['littleThings'],
-  game: ['letters'],
+  reasons: ['letters'],
+  game: ['reasons'],
   final: ['game'],
 };
 
 const STORAGE_KEY = 'her-universe:progress:v1';
-const LIST_KEYS = ['completed', 'viewedMemories', 'revealedThings', 'openedLetters'];
+const LIST_KEYS = ['completed', 'viewedMemories', 'revealedThings', 'openedLetters', 'seenReasons'];
 
 const defaults = () => ({
   version: 1,
@@ -27,6 +28,7 @@ const defaults = () => ({
   viewedMemories: [],
   revealedThings: [],
   openedLetters: [],
+  seenReasons: [],
   gameWins: 0,
   bestGameMs: null,
   finalRevealed: false,
@@ -56,6 +58,10 @@ const uniqueStrings = (value, allowed) =>
     ? [...new Set(value.filter((v) => typeof v === 'string' && v.length < 80 && (!allowed || allowed.includes(v))))]
     : [];
 
+/** Saves from before "reasons" existed: if the game was already won, count it done. */
+const migrateCompleted = (list) =>
+  list.includes('game') && !list.includes('reasons') ? [...list, 'reasons'] : list;
+
 /** Accept only well-formed saved data; anything unexpected falls back to defaults. */
 function validate(raw) {
   const base = defaults();
@@ -63,10 +69,11 @@ function validate(raw) {
   return {
     ...base,
     introSeen: raw.introSeen === true,
-    completed: uniqueStrings(raw.completed, PLANET_IDS),
+    completed: migrateCompleted(uniqueStrings(raw.completed, PLANET_IDS)),
     viewedMemories: uniqueStrings(raw.viewedMemories),
     revealedThings: uniqueStrings(raw.revealedThings),
     openedLetters: uniqueStrings(raw.openedLetters),
+    seenReasons: uniqueStrings(raw.seenReasons),
     gameWins: Number.isInteger(raw.gameWins) && raw.gameWins >= 0 ? raw.gameWins : 0,
     bestGameMs: Number.isFinite(raw.bestGameMs) && raw.bestGameMs > 0 ? raw.bestGameMs : null,
     finalRevealed: raw.finalRevealed === true,

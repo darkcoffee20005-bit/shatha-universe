@@ -179,3 +179,24 @@
   .nebula__cloud, .planet, .planet__halo, .portal > span { animation: none !important; }
   .view--entrance.is-opening .portal { opacity: 0; }
 }
+
+/* ── Planet of "Why I love you" ─────────────────────────────────────── */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.08); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.05); }
+  70% { transform: scale(1); }
+}
+@keyframes heart-tap {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.reasons__heart-icon { animation: heartbeat 2.4s ease-in-out infinite; }
+.reasons__heart.is-beat .reasons__heart-icon { animation: heart-tap 0.5s var(--ease-out); }
+.reason-card.is-showing { animation: rise-in 0.7s var(--ease-out) both; }
+.planet--reasons .planet__moon { animation: orbit 7s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .reasons__heart-icon { animation: none !important; }
+}

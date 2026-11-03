@@ -10,18 +10,20 @@ import { burstFrom } from './fx.js';
 /* Planet positions (in % of the map). Mirrored automatically for RTL. */
 const LAYOUTS = {
   portrait: {
-    memories: [27, 9],
-    littleThings: [73, 28],
-    letters: [27, 47],
-    game: [73, 66],
-    final: [36, 85],
+    memories: [27, 7],
+    littleThings: [73, 22],
+    letters: [27, 37],
+    reasons: [73, 52],
+    game: [27, 67],
+    final: [64, 85],
   },
   landscape: {
-    memories: [11, 30],
-    littleThings: [30, 62],
-    letters: [50, 24],
-    game: [70, 62],
-    final: [89, 32],
+    memories: [8, 30],
+    littleThings: [24, 64],
+    letters: [41, 26],
+    reasons: [58, 64],
+    game: [75, 28],
+    final: [91, 60],
   },
 };
 
@@ -29,6 +31,7 @@ const PLANET_COLORS = {
   memories: ['#FFC6E1', '#FFF3C4'],
   littleThings: ['#FFF3C4', '#FFFFFF'],
   letters: ['#CDB3FF', '#8759DB'],
+  reasons: ['#FFC6E1', '#FF9EC4', '#FFFFFF'],
   game: ['#A9C8FF', '#FFF3C4'],
   final: ['#FFFFFF', '#FFF3C4', '#FFC6E1'],
 };

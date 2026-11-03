@@ -61,7 +61,7 @@ export function resolveConfig(raw = CONFIG) {
 
   const herName = str(raw.herName) || '[ENTER HER NAME]';
   const planets = {};
-  for (const id of ['memories', 'littleThings', 'letters', 'game', 'final']) {
+  for (const id of ['memories', 'littleThings', 'letters', 'reasons', 'game', 'final']) {
     planets[id] = {
       title: str(raw.planets?.[id]?.title) || id,
       description: str(raw.planets?.[id]?.description),
@@ -83,6 +83,8 @@ export function resolveConfig(raw = CONFIG) {
     memories: normalizeMemories(raw.memories),
     littleThings: normalizeThings(raw.littleThings),
     letters: normalizeLetters(raw.letters),
+    reasons: strList(raw.reasons),
+    reasonsToComplete: Math.max(1, Math.min(Number(raw.reasonsToComplete) || 10, strList(raw.reasons).length || 1)),
     photos: { final: str(raw.photos?.final), finalAlt: str(raw.photos?.finalAlt) },
     music: {
       src: str(raw.music?.src),
