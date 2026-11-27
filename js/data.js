@@ -226,6 +226,35 @@ const REASONS = [
   'لأن ما عندي سبب واحد أحبج علموده… عندي ألف سبب، وكل يوم أكتشف غيرهن. 💗',
 ];
 
+/* ── 5c. Today's letter (an apology / "make up" note) ───────────────
+ * Opens by itself the first time she visits after you change `id`
+ * (use today's date), and stays reachable from the 💌 button.
+ * Set `enabled: false` to hide it completely.                       */
+const TODAYS_LETTER = {
+  enabled: true,
+  id: '2026-11-27', // change this whenever you write a new one, so it pops up again
+  button: 'رسالة إلج 💌',
+  title: 'آسف يا گلبي',
+  paragraphs: [
+    'أدري اليوم زعّلتج… وأدري إن زعلج مو شي صغير عندي، لأن إنتِ مو شي صغير عندي.',
+    'يمكن ما عرفت أگول الكلام الصح بوقته، ويمكن ضيّعت التعبير… بس اللي بگلبي ما تغيّر ولا لحظة: إنتِ أغلى شي عندي.',
+    'ما أريد أكون سبب حزنج بيوم… أريد أكون السبب اللي يرجّع ضحكتج، الضحكة اللي وحدها تگدر تغيّر يومي كله.',
+    'وإذا سامحتيني، اعرفي إني راح أتعلم من هالمرة، وأحاول أكون أحسن… مو لأن لازم، بل لأن إنتِ تستاهلين الأحسن.',
+  ],
+  question: 'تسامحيني؟ 🥺',
+  yes: 'إي، سامحتك 🤍',
+  no: 'بعدني زعلانة',
+  yesReply: 'يا عمري… هسه الكون كله رجع يضوي 💗\nوعد أحاول ما أخليج تزعلين مني مرة ثانية.',
+  // Shown one after another each time she presses "no" — the "yes" button grows a little each time.
+  noReplies: [
+    'حقج… خذي وقتج، آني هنا وأنتظرج 🤍',
+    'ولو بعدج زعلانة… أحبج 🤍',
+    'ماكو مشكلة، أظل أعتذر لحد ما ترضين 🥺',
+    'تدرين؟ حتى زعلج أحبه… بس ضحكتج أحب أكثر 🌙',
+    'زين… بس اعرفي إن هذا الكون كله ينتظر ابتسامة وحدة منج ✨',
+  ],
+};
+
 /* ── 6. Optional photos & music ─────────────────────────────────── */
 const PHOTO_PATHS = {
   final: '', // e.g. 'assets/images/us.jpg' — shown in the final reveal
@@ -269,6 +298,7 @@ export const CONFIG = {
   reasons: REASONS,
   reasonsToComplete: REASONS_TO_COMPLETE,
   photos: PHOTO_PATHS,
+  todaysLetter: TODAYS_LETTER,
   music: MUSIC,
   planets: PLANETS,
 };

@@ -1311,3 +1311,107 @@ body[data-view="final"] .toast { bottom: calc(84px + var(--safe-bottom)); }
   background: radial-gradient(circle, #fff 0%, var(--cream) 45%, var(--pink) 100%);
   transform: scale(1.25);
 }
+
+/* ── Today's letter (💌 floating button + dialog) ───────────────────── */
+.today-btn {
+  position: fixed;
+  z-index: 45;
+  bottom: calc(18px + var(--safe-bottom));
+  inset-inline-start: calc(16px + var(--safe-left));
+  display: none;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 46px;
+  padding: 0.5em 1.2em;
+  border: 1px solid rgba(255, 198, 225, 0.45);
+  border-radius: 999px;
+  background: rgba(33, 21, 72, 0.88);
+  color: var(--text);
+  font-size: 0.95em;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(255, 198, 225, 0.5), 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  touch-action: manipulation;
+}
+/* Only on the entrance and the galaxy, so it never covers a planet's content. */
+body[data-view="entrance"] .today-btn:not([hidden]),
+body[data-view="galaxy"] .today-btn:not([hidden]) { display: inline-flex; }
+.today-btn.is-done { border-color: var(--glass-border); }
+/* Step aside while the portal opens (the skip button uses that edge). */
+body:has(.view--entrance.is-opening:not([hidden])) .today-btn { display: none; }
+
+.dialog--today {
+  width: min(calc(100% - 32px), 500px);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 158, 196, 0.2), transparent 70%),
+    var(--glass-strong);
+  text-align: center;
+}
+.dialog--today .dialog__inner { padding: 26px 24px 30px; }
+.today__seal {
+  clear: both;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  filter: drop-shadow(0 0 14px rgba(255, 158, 196, 0.7));
+}
+.today__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem);
+  color: var(--cream);
+  text-shadow: 0 0 26px rgba(255, 243, 196, 0.3);
+}
+.today__body {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.14em;
+  line-height: 1.95;
+  text-align: start;
+}
+.today__sign { margin-top: 1rem; text-align: end; font-family: var(--font-display); color: var(--pink); }
+.today__ask {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--glass-border);
+}
+.today__question {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--cream);
+}
+.today__answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 84px;
+  margin-top: 0.9rem;
+}
+.today__yes {
+  transform: scale(var(--grow, 1));
+  transition: transform 0.45s var(--ease-out), box-shadow 0.3s;
+}
+.today__yes:active { transform: scale(calc(var(--grow, 1) * 0.97)); }
+.today__no-reply {
+  min-height: 1.8em;
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.1em;
+  color: var(--lavender);
+}
+.today__reply {
+  margin-top: 1.4rem;
+  padding: 1.1rem 1rem;
+  border: 1px solid rgba(255, 198, 225, 0.35);
+  border-radius: var(--radius);
+  background: rgba(255, 158, 196, 0.08);
+  font-family: var(--font-display);
+  font-size: 1.3em;
+  line-height: 1.9;
+  color: var(--cream);
+  white-space: pre-line;
+  outline: none;
+}

@@ -55,6 +55,23 @@ function normalizeLetters(list) {
   }));
 }
 
+function normalizeTodaysLetter(letter) {
+  const paragraphs = strList(letter?.paragraphs);
+  const enabled = letter?.enabled !== false && paragraphs.length > 0;
+  return {
+    enabled,
+    id: str(letter?.id) || 'letter',
+    button: str(letter?.button) || '💌',
+    title: str(letter?.title),
+    paragraphs,
+    question: str(letter?.question),
+    yes: str(letter?.yes) || '🤍',
+    no: str(letter?.no),
+    yesReply: str(letter?.yesReply),
+    noReplies: strList(letter?.noReplies),
+  };
+}
+
 export function resolveConfig(raw = CONFIG) {
   const language = UI_STRINGS[raw.language] ? raw.language : 'ar';
   if (raw.language !== language) warn(`Unknown LANGUAGE "${raw.language}", falling back to "ar".`);
@@ -86,6 +103,7 @@ export function resolveConfig(raw = CONFIG) {
     reasons: strList(raw.reasons),
     reasonsToComplete: Math.max(1, Math.min(Number(raw.reasonsToComplete) || 10, strList(raw.reasons).length || 1)),
     photos: { final: str(raw.photos?.final), finalAlt: str(raw.photos?.finalAlt) },
+    todaysLetter: normalizeTodaysLetter(raw.todaysLetter),
     music: {
       src: str(raw.music?.src),
       volume: Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 0.45,

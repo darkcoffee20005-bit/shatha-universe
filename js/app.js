@@ -18,6 +18,7 @@ import { createLetters } from './letters.js';
 import { createReasons } from './reasons.js';
 import { createGame } from './game.js';
 import { createFinale } from './finale.js';
+import { createTodaysLetter } from './todays-letter.js';
 
 const ROUTES = {
   entrance: '',
@@ -172,6 +173,7 @@ function init() {
   });
 
   render(viewFromHash());
+  createTodaysLetter(ctx);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

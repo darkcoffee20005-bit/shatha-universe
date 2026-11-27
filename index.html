@@ -277,6 +277,29 @@
     </div>
   </dialog>
 
+  <!-- Today's letter: a floating 💌 button + its dialog (content in js/data.js) -->
+  <button class="today-btn" id="today-btn" type="button" aria-haspopup="dialog" hidden></button>
+  <dialog class="dialog dialog--today" id="today-dialog" aria-labelledby="today-title">
+    <div class="dialog__inner">
+      <button class="dialog__close" type="button" data-close data-i18n-label="close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none"/></svg>
+      </button>
+      <div class="today__seal" aria-hidden="true">💌</div>
+      <h2 class="today__title" id="today-title"></h2>
+      <div class="today__body" id="today-body"></div>
+      <p class="today__sign" id="today-sign"></p>
+      <div class="today__ask" id="today-ask">
+        <p class="today__question" id="today-question"></p>
+        <div class="today__answers">
+          <button class="btn btn--primary today__yes" id="today-yes" type="button"></button>
+          <button class="btn btn--ghost today__no" id="today-no" type="button"></button>
+        </div>
+        <p class="today__no-reply" id="today-no-reply" aria-live="polite"></p>
+      </div>
+      <p class="today__reply" id="today-reply" tabindex="-1" hidden></p>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="announcer" aria-live="assertive"></div>
 </body>

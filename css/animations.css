@@ -200,3 +200,15 @@
 @media (prefers-reduced-motion: reduce) {
   .reasons__heart-icon { animation: none !important; }
 }
+
+/* ── Today's letter ─────────────────────────────────────────────────── */
+@keyframes today-glow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 198, 225, 0.55), 0 10px 30px -10px rgba(0, 0, 0, 0.7); }
+  70% { box-shadow: 0 0 0 14px rgba(255, 198, 225, 0), 0 10px 30px -10px rgba(0, 0, 0, 0.7); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 198, 225, 0), 0 10px 30px -10px rgba(0, 0, 0, 0.7); }
+}
+.today-btn:not(.is-done) { animation: today-glow 2.6s ease-out infinite; }
+.today__seal { animation: float 4s ease-in-out infinite; }
+.today__body .reveal-line { animation-delay: calc(var(--i, 0) * 0.5s + 0.2s); }
+.today__no-reply.is-showing,
+.today__reply.is-showing { animation: rise-in 0.7s var(--ease-out) both; }
