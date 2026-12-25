@@ -299,12 +299,31 @@
           <h2 class="promises__title" id="photo-heart-title"></h2>
           <div class="photo-heart" id="photo-heart" role="img"></div>
           <p class="celebration__hint" id="sky-hint"></p>
+          <!-- The last surprise: a small box full of money -->
+          <div class="money-block" id="money-block">
+            <p class="money-hint" id="money-hint"></p>
+            <button class="money-box" id="money-box" type="button">
+              <span class="money-box__lid" aria-hidden="true"></span>
+              <span class="money-box__body" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
       </div>
       <!-- After midnight: letters rain and spell her name -->
       <div class="name-rain" id="name-rain" hidden>
         <canvas aria-hidden="true"></canvas>
         <button class="btn btn--ghost name-rain__skip" type="button" data-i18n="skip"></button>
+      </div>
+      <!-- Money rain -->
+      <div class="money-rain" id="money-rain" role="dialog" aria-labelledby="money-text" hidden>
+        <canvas aria-hidden="true"></canvas>
+        <div class="money-card" id="money-card" hidden>
+          <p class="money-card__text" id="money-text"></p>
+          <div class="money-card__actions">
+            <button class="btn btn--primary" id="money-again" type="button"></button>
+            <button class="btn btn--ghost" id="money-close" type="button"></button>
+          </div>
+        </div>
       </div>
       <!-- Last ten seconds before midnight -->
       <div class="final-count" id="final-count" aria-live="assertive" hidden></div>
