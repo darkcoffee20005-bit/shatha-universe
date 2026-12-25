@@ -212,3 +212,36 @@
 .today__body .reveal-line { animation-delay: calc(var(--i, 0) * 0.5s + 0.2s); }
 .today__no-reply.is-showing,
 .today__reply.is-showing { animation: rise-in 0.7s var(--ease-out) both; }
+
+/* ── Celebration ────────────────────────────────────────────────────── */
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.08, 0.94) rotate(2deg); }
+}
+@keyframes gift-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes gift-ready {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes count-pulse {
+  0% { transform: scale(1.6); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.85; }
+}
+.candle:not(.is-out) .candle__flame { animation: flicker 0.9s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.17s); }
+.gift.is-shaking { animation: gift-shake 0.55s ease-in-out; }
+.gift.is-unlocked:not(.is-open) { animation: gift-ready 1.6s ease-in-out infinite; }
+.final-count.is-pulse { animation: count-pulse 1s var(--ease-out) both; }
+.celebration__headline:not([hidden]) { animation: rise-in 1.2s var(--ease-out) both; }
+.surprise:not([hidden]) .surprise__letter { animation: rise-in 0.9s var(--ease-out) both; }
+.surprise__body .reveal-line { animation-delay: calc(var(--i, 0) * 0.45s + 0.3s); }
+.celebrate-btn:not(.is-after) { animation: today-glow 2.6s ease-out infinite; }
+.celebrate-btn.is-after { animation: today-glow 1.6s ease-out infinite; }
+.newborn-star:not([hidden]) { animation: rise-in 1s var(--ease-out) both; }
+.newborn-star__icon { animation: breathe 2.8s ease-in-out infinite; }
