@@ -1725,3 +1725,24 @@ body:has(.view--entrance.is-opening:not([hidden])) .celebrate-btn { display: non
 
 /* Latin digits: the serif's old-style "1" reads as the letter I. */
 .promise__num, .final-count { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 500; }
+
+/* ── Money box (last surprise) ────────────────────────── */
+.money-block { display: grid; justify-items: center; gap: 1.1rem; padding: 2rem 0 1rem; }
+.money-hint { margin: 0; color: var(--cream); font-size: 1.1rem; }
+.money-box { position: relative; width: 92px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer; animation: money-hop 2.6s ease-in-out infinite; }
+.money-box__body, .money-box__lid { position: absolute; display: block; background: linear-gradient(135deg, #F3DFA6, #C99A3C); box-shadow: 0 0 26px rgba(243, 223, 166, .4); }
+.money-box__body { inset: 24px 6px 0; border-radius: 4px 4px 8px 8px; }
+.money-box__body::after { content: ''; position: absolute; left: 50%; top: 8px; width: 16px; height: 20px; margin-left: -8px; border-radius: 4px; background: #7A4B12; }
+.money-box__lid { inset: 6px 0 auto; height: 20px; border-radius: 8px 8px 3px 3px; background: linear-gradient(135deg, #FFF3C4, #DDB255); transform-origin: 100% 100%; transition: transform .35s ease-out; }
+.money-box.is-open { animation: none; }
+.money-box.is-open .money-box__lid { transform: rotate(48deg); }
+.money-rain { position: fixed !important; inset: 0; z-index: 70 !important; background: rgba(8, 11, 29, .72); touch-action: manipulation; }
+.money-rain[hidden], .money-card[hidden] { display: none; }
+.money-rain canvas { width: 100%; height: 100%; display: block; }
+.money-card { position: absolute; top: 20%; inset-inline: 0; width: min(88%, 420px); margin: 0 auto; padding: 1.5rem 1.25rem; border-radius: 20px; background: #15123AF2; border: 1px solid rgba(255, 243, 196, .35); text-align: center; animation: money-card-in .5s ease-out; }
+.money-card__text { margin: 0 0 1.1rem; font-family: var(--font-arabic, "Amiri", serif); font-size: 1.45rem; line-height: 1.7; color: var(--cream); }
+.money-card__actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+html.is-money { overflow: hidden; }
+@keyframes money-hop { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(-9px) rotate(-4deg); } 86% { transform: none; } 92% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes money-card-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .money-box, .money-card { animation: none; } .money-box__lid { transition: none; } }
