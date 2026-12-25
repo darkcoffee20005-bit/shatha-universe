@@ -13,6 +13,7 @@
 import { $, $$, h, prefersReducedMotion } from './utils.js';
 import { burst, burstFrom } from './fx.js';
 import { createNameRain } from './name-rain.js';
+import { createMoneyBox } from './money-box.js';
 import { createPhotoHeart } from './photo-heart.js';
 
 const TICK_MS = 250;
@@ -186,8 +187,10 @@ export function createCelebration(ctx) {
   const heartPhotos = ctx.config.memories.map((m) => m.image).filter(Boolean);
   $('#photo-heart-title').textContent = c.heartTitle;
   $('#photo-heart').setAttribute('aria-label', c.heartTitle);
-  if (heartPhotos.length) createPhotoHeart($('#photo-heart'), heartPhotos);
+  if (c.heartTitle && heartPhotos.length) createPhotoHeart($('#photo-heart'), heartPhotos);
   else { $('#photo-heart').remove(); $('#photo-heart-title').remove(); }
+
+  const moneyBox = createMoneyBox(ctx, c.moneyBox);
 
   /* A new star appears in her galaxy after midnight. */
   const newStar = h(
@@ -379,6 +382,7 @@ export function createCelebration(ctx) {
     mount() {
       fireworks.resize();
       resetCandles();
+      moneyBox.reset();
       gift.classList.remove('is-open', 'is-shaking');
       surprise.hidden = true;
       if (isAfter()) showAfter(false);
@@ -399,6 +403,7 @@ export function createCelebration(ctx) {
       showTimers = [];
       unlocked = false;
       rain.stop();
+      moneyBox.stop();
       fireworks.stop();
       finalCount.hidden = true;
     },

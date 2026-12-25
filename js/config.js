@@ -79,6 +79,12 @@ function normalizeCelebration(c) {
     subheadline: str(c?.subheadline),
     rain: strList(c?.rain),
     heartTitle: str(c?.heartTitle),
+    moneyBox: {
+      hint: str(c?.moneyBox?.hint),
+      text: str(c?.moneyBox?.text),
+      again: str(c?.moneyBox?.again) || '💸',
+      close: str(c?.moneyBox?.close) || '✕',
+    },
     letterTitle: str(c?.letterTitle),
     letter: strList(c?.letter),
     photo: str(c?.photo),

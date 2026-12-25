@@ -280,8 +280,15 @@ const CELEBRATION = {
   subheadline: 'سنة حلوة يا شذاي 🎂✨',
   // Falling letters that gather into these words, one after another ('♥' draws a heart).
   rain: ['3', '2', '1', 'كل عام', 'وإنتِ', 'حبيبتي', 'شذى', '♥'],
-  // Title above the heart made of the MEMORIES photos.
-  heartTitle: 'كل ذكرياتنا… بگلب واحد',
+  // A heart made of the MEMORIES photos. Off: write a title here to bring it back.
+  heartTitle: '',
+  // The small box at the very end: opening it makes it rain money.
+  moneyBox: {
+    hint: 'لحظة… بعد أكو بوكس صغير 👀 افتحيه',
+    text: 'لو أغرّگج بفلوس الدنيا كلها… تبقين إنتِ أغلى 🤍',
+    again: 'بعد فلوس 💸',
+    close: 'خلص، شبعت 😄',
+  },
   letterTitle: 'إلى شذاي… بعيد ميلادج وأول يوم بالسنة',
   letter: [
     'كل عام وإنتِ أحلى شي صار بحياتي.',
