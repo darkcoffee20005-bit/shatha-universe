@@ -19,6 +19,7 @@ import { createReasons } from './reasons.js';
 import { createGame } from './game.js';
 import { createFinale } from './finale.js';
 import { createTodaysLetter } from './todays-letter.js';
+import { createCelebration } from './celebration.js';
 
 const ROUTES = {
   entrance: '',
@@ -29,6 +30,7 @@ const ROUTES = {
   reasons: 'why-i-love-you',
   game: 'catch-a-star',
   final: 'final-star',
+  celebration: 'new-year',
 };
 const VIEW_BY_ROUTE = Object.fromEntries(Object.entries(ROUTES).map(([view, route]) => [route, view]));
 
@@ -111,6 +113,7 @@ function init() {
     reasons: createReasons(ctx),
     game: createGame(ctx),
     final: createFinale(ctx),
+    celebration: createCelebration(ctx),
   };
   const sections = Object.fromEntries(Object.keys(controllers).map((id) => [id, $(`#view-${id}`)]));
   let currentView = null;
@@ -130,6 +133,8 @@ function init() {
   /** Resolve guards (intro not seen, locked world) to the view we can actually show. */
   function resolveView(requested) {
     if (requested === 'entrance') return 'entrance';
+    // The celebration lives outside the journey: open to her even before the intro.
+    if (requested === 'celebration') return controllers.celebration.enabled ? 'celebration' : 'entrance';
     if (!store.get().introSeen) return 'entrance';
     if (requested !== 'galaxy' && !store.isUnlocked(requested)) {
       announce(t('lockedRedirect'));
@@ -174,6 +179,16 @@ function init() {
 
   render(viewFromHash());
   createTodaysLetter(ctx);
+
+  // Countdown / surprise: open by itself once per phase, but only from the
+  // entrance and never in the middle of the portal animation.
+  const celebration = controllers.celebration;
+  if (celebration.enabled) {
+    celebration.ready.then(() => {
+      const busy = document.querySelector('dialog[open], .view--entrance.is-opening');
+      if (currentView === 'entrance' && !busy && celebration.shouldAutoOpen()) navigate('celebration');
+    });
+  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

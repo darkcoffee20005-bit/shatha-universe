@@ -256,6 +256,66 @@ const TODAYS_LETTER = {
   ],
 };
 
+/* ── 5d. Birthday + New Year celebration ────────────────────────────
+ * A countdown page that turns into a surprise at `target`.
+ * `target` includes the timezone (+03:00 = Iraq), so midnight is Iraq's
+ * midnight on every phone. The page trusts the website's own clock, not
+ * the phone's, when it can.                                          */
+const CELEBRATION = {
+  enabled: true,
+  target: '2027-01-01T00:00:00+03:00',
+  year: '2027',
+  buttonBefore: 'العد التنازلي 🎆',
+  buttonAfter: 'مفاجأتج انفتحت 🎁',
+  title: 'عيد ميلادج… وراس السنة',
+  subtitle: 'كل ثانية تمر، تقرّبنا من سنة جديدة… وإنتِ بيها.',
+  candles: 5,
+  candlesHint: 'طفّي الشموع وحدة وحدة… وتمنّي أمنية 🕯️',
+  wishDone: 'تمنّيتي؟ 🤍 أمنيتج عندي بأمان… وراح أسوّي المستحيل حتى تتحقق.',
+  giftLocked: 'هديتج مقفولة 🔒… تنفتح الساعة 12 بالضبط',
+  giftLockedTap: 'شوية صبر 😄 باقي شوية وتنفتح!',
+  giftOpen: 'اضغطي على الهدية 🎁',
+  skyHint: 'المسي السما وشوفي الألعاب النارية 🎆',
+  headline: 'كل عام وإنتِ أحلى شي بحياتي',
+  subheadline: 'سنة حلوة يا شذاي 🎂✨',
+  // Falling letters that gather into these words, one after another ('♥' draws a heart).
+  rain: ['3', '2', '1', 'كل عام', 'وإنتِ', 'حبيبتي', 'شذى', '♥'],
+  // Title above the heart made of the MEMORIES photos.
+  heartTitle: 'كل ذكرياتنا… بگلب واحد',
+  letterTitle: 'إلى شذاي… بعيد ميلادج وأول يوم بالسنة',
+  letter: [
+    'كل عام وإنتِ أحلى شي صار بحياتي.',
+    'سنة كاملة مرّت، وكل يوم بيها چان أحلى لأن إنتِ بيه… وحتى الأيام الصعبة چانت أهون، لأنج چنتي وياي.',
+    'بعيد ميلادج أتمنالج كل شي حلو تستاهليه… وإنتِ تستاهلين الدنيا كلها.',
+    'وبالسنة الجديدة ما عندي غير أمنية وحدة: نكمّلها سوا، إيدي بإيدج.',
+    'وإذا سألتيني شنو أحلى هدية إجتني بهالسنة؟ أگولج بدون تفكير: إنتِ… وكل سنة وإنتِ هديتي 🤍',
+  ],
+  // A photo shown inside the surprise (swap for any photo of you two).
+  photo: 'assets/images/memory-4-card.jpg',
+  photoAlt: 'كارت This year Merry Christmas, next year marry me',
+  photoCaption: 'ذكرى صغيرة… بس بگلبي أكبر من كل السنين 🤍',
+  // A star that is "born" in her galaxy at midnight.
+  starName: 'نجمة شذاي 2027',
+  starNote: 'وُلدت الليلة بمجرّتج ✦',
+  promisesTitle: '12 وعد… لكل شهر بـ2027 وعد',
+  promisesHint: 'المسي كل شهر حتى ينفتح وعده',
+  promises: [
+    { month: 'يناير', text: 'أوعدج أبدي السنة وياج، وأول أمنية أتمناها تكون إنتِ.' },
+    { month: 'فبراير', text: 'أوعدج أسمعج للآخر، حتى لو ما عندي جواب… بس حتى تحسين إني هنا.' },
+    { month: 'مارس', text: 'أوعدج كل ما يجي الربيع أجيبلج ورد… وهالمرة من إيدي لإيدج.' },
+    { month: 'أبريل', text: 'أوعدج ما أخلي سوء فهم يبات بيناتنا ولا ليلة وحدة.' },
+    { month: 'مايو', text: 'أوعدج أضحّكج حتى بأيامج التعبانة، ولو بأسخف نكتة 😄' },
+    { month: 'يونيو', text: 'أوعدج أكون جنبج بتعبج وبكل خطوة تخطيها.' },
+    { month: 'يوليو', text: 'أوعدج حتى بعز الحر، گلبي يبقى أدفى مكان إلج.' },
+    { month: 'أغسطس', text: 'أوعدج سفرة وحدة على الأقل… وقراصتج وياي أكيد 😉' },
+    { month: 'سبتمبر', text: 'أوعدج أتذكر تفاصيلج الصغيرة، حتى اللي إنتِ نسيتيها.' },
+    { month: 'أكتوبر', text: 'أوعدج أفتخر بيج گدام الكل، وأگولها بصوت عالي.' },
+    { month: 'نوفمبر', text: 'أوعدج أتعلم من كل غلطة، وأصير أحسن علمودج.' },
+    { month: 'ديسمبر', text: 'وأوعدج نوصل نهاية السنة سوا… ونكتب كارت جديد للسنة اللي بعدها 🎄' },
+  ],
+  units: { days: 'يوم', hours: 'ساعة', minutes: 'دقيقة', seconds: 'ثانية' },
+};
+
 /* ── 6. Optional photos & music ─────────────────────────────────── */
 const PHOTO_PATHS = {
   final: '', // e.g. 'assets/images/us.jpg' — shown in the final reveal
@@ -300,6 +360,7 @@ export const CONFIG = {
   reasonsToComplete: REASONS_TO_COMPLETE,
   photos: PHOTO_PATHS,
   todaysLetter: TODAYS_LETTER,
+  celebration: CELEBRATION,
   music: MUSIC,
   planets: PLANETS,
 };
@@ -308,7 +369,7 @@ export const CONFIG = {
 export const UI_STRINGS = {
   ar: {
     dir: 'rtl',
-    locale: 'ar-IQ',
+    locale: 'ar-IQ-u-nu-latn',
     docTitle: 'كون باسم {name} ✦',
     entranceOverline: 'كون صغير، انبنى باسم وحدة بس',
     start: 'ابدئي رحلتج ✦',

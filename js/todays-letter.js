@@ -114,7 +114,8 @@ export function createTodaysLetter(ctx) {
   // First visit since this letter was written: open it by itself.
   if (!memory.get(storageKey)) {
     setTimeout(() => {
-      if (!document.querySelector('dialog[open]')) open();
+      const view = document.body.dataset.view;
+      if (!document.querySelector('dialog[open]') && (view === 'entrance' || view === 'galaxy')) open();
     }, AUTO_OPEN_DELAY);
   }
 }

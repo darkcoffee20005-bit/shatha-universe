@@ -55,6 +55,51 @@ function normalizeLetters(list) {
   }));
 }
 
+function normalizeCelebration(c) {
+  const target = Date.parse(str(c?.target));
+  const enabled = c?.enabled !== false && Number.isFinite(target);
+  if (c && c.enabled !== false && !Number.isFinite(target)) warn('CELEBRATION.target is not a valid date.');
+  const units = c?.units ?? {};
+  return {
+    enabled,
+    target,
+    year: str(c?.year),
+    buttonBefore: str(c?.buttonBefore) || '🎆',
+    buttonAfter: str(c?.buttonAfter) || '🎁',
+    title: str(c?.title),
+    subtitle: str(c?.subtitle),
+    candles: Math.max(1, Math.min(Number.parseInt(c?.candles, 10) || 5, 12)),
+    candlesHint: str(c?.candlesHint),
+    wishDone: str(c?.wishDone),
+    giftLocked: str(c?.giftLocked),
+    giftLockedTap: str(c?.giftLockedTap),
+    giftOpen: str(c?.giftOpen),
+    skyHint: str(c?.skyHint),
+    headline: str(c?.headline),
+    subheadline: str(c?.subheadline),
+    rain: strList(c?.rain),
+    heartTitle: str(c?.heartTitle),
+    letterTitle: str(c?.letterTitle),
+    letter: strList(c?.letter),
+    photo: str(c?.photo),
+    photoAlt: str(c?.photoAlt),
+    photoCaption: str(c?.photoCaption),
+    starName: str(c?.starName),
+    starNote: str(c?.starNote),
+    promisesTitle: str(c?.promisesTitle),
+    promisesHint: str(c?.promisesHint),
+    promises: (Array.isArray(c?.promises) ? c.promises : [])
+      .map((p) => ({ month: str(p?.month), text: str(p?.text) }))
+      .filter((p) => p.text),
+    units: {
+      days: str(units.days) || 'd',
+      hours: str(units.hours) || 'h',
+      minutes: str(units.minutes) || 'm',
+      seconds: str(units.seconds) || 's',
+    },
+  };
+}
+
 function normalizeTodaysLetter(letter) {
   const paragraphs = strList(letter?.paragraphs);
   const enabled = letter?.enabled !== false && paragraphs.length > 0;
@@ -104,6 +149,7 @@ export function resolveConfig(raw = CONFIG) {
     reasonsToComplete: Math.max(1, Math.min(Number(raw.reasonsToComplete) || 10, strList(raw.reasons).length || 1)),
     photos: { final: str(raw.photos?.final), finalAlt: str(raw.photos?.finalAlt) },
     todaysLetter: normalizeTodaysLetter(raw.todaysLetter),
+    celebration: normalizeCelebration(raw.celebration),
     music: {
       src: str(raw.music?.src),
       volume: Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 0.45,
