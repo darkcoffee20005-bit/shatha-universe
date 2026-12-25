@@ -1746,3 +1746,5 @@ html.is-money { overflow: hidden; }
 @keyframes money-hop { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(-9px) rotate(-4deg); } 86% { transform: none; } 92% { transform: translateY(-4px) rotate(3deg); } }
 @keyframes money-card-in { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { .money-box, .money-card { animation: none; } .money-box__lid { transition: none; } }
+.money-card__photo { display: block; width: auto; max-width: 100%; max-height: 40vh; max-height: 40svh; margin: 0 auto 1rem; border-radius: 14px; }
+.money-card:has(.money-card__photo) { top: 50%; translate: 0 -50%; }
