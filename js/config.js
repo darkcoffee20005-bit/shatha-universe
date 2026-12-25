@@ -82,6 +82,8 @@ function normalizeCelebration(c) {
     moneyBox: {
       hint: str(c?.moneyBox?.hint),
       text: str(c?.moneyBox?.text),
+      photo: str(c?.moneyBox?.photo),
+      photoAlt: str(c?.moneyBox?.photoAlt),
       again: str(c?.moneyBox?.again) || '💸',
       close: str(c?.moneyBox?.close) || '✕',
     },

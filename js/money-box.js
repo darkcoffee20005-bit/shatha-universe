@@ -3,7 +3,7 @@
  * banknotes everywhere, they pile up on the screen, then a short line shows.
  * Tapping the screen throws more. Texts come from CELEBRATION.moneyBox.
  */
-import { $, prefersReducedMotion } from './utils.js';
+import { $, h, prefersReducedMotion } from './utils.js';
 
 const NOTES = [
   { value: '50,000', dark: '#2F6B4F', light: '#BFE3C8' },
@@ -42,6 +42,11 @@ export function createMoneyBox(ctx, texts) {
   $('#money-hint').textContent = texts.hint;
   box.setAttribute('aria-label', texts.hint);
   $('#money-text').textContent = texts.text;
+  if (texts.photo) {
+    const img = h('img', { class: 'money-card__photo', src: texts.photo, alt: texts.photoAlt, decoding: 'async' });
+    img.addEventListener('error', () => img.remove(), { once: true });
+    card.prepend(img);
+  }
   again.textContent = texts.again;
   close.textContent = texts.close;
 

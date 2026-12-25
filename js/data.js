@@ -286,6 +286,8 @@ const CELEBRATION = {
   moneyBox: {
     hint: 'لحظة… بعد أكو بوكس صغير 👀 افتحيه',
     text: 'لو أغرّگج بفلوس الدنيا كلها… تبقين إنتِ أغلى 🤍',
+    photo: 'assets/images/money-chat.jpg', // shown above the text ('' = none)
+    photoAlt: 'محادثتنا: إذا فلوس افرح دبل… اي كومة فلوس',
     again: 'بعد فلوس 💸',
     close: 'خلص، شبعت 😄',
   },
