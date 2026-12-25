@@ -235,6 +235,81 @@
       </div>
       <button class="btn btn--ghost skip-btn" id="finale-skip" type="button" data-i18n="skip" hidden></button>
     </section>
+    <!-- ═════════════ Birthday + New Year celebration ═════════════ -->
+    <section class="view view--celebration" id="view-celebration" data-view="celebration" aria-labelledby="celebration-title" hidden>
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+      <header class="view-header">
+        <button class="btn btn--back" type="button" data-action="back">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none"/></svg>
+          <span data-i18n="back"></span>
+        </button>
+      </header>
+      <div class="celebration">
+        <p class="celebration__year" id="celebration-year" aria-hidden="true"></p>
+        <h1 class="celebration__title" id="celebration-title" tabindex="-1"></h1>
+        <p class="celebration__subtitle" id="celebration-subtitle"></p>
+
+        <!-- Before midnight: the countdown -->
+        <div class="countdown" id="countdown" role="timer" aria-live="off">
+          <div class="countdown__unit"><span class="countdown__value" data-unit="days">0</span><span class="countdown__label" data-label="days"></span></div>
+          <div class="countdown__unit"><span class="countdown__value" data-unit="hours">0</span><span class="countdown__label" data-label="hours"></span></div>
+          <div class="countdown__unit"><span class="countdown__value" data-unit="minutes">0</span><span class="countdown__label" data-label="minutes"></span></div>
+          <div class="countdown__unit"><span class="countdown__value" data-unit="seconds">0</span><span class="countdown__label" data-label="seconds"></span></div>
+        </div>
+
+        <!-- After midnight: the headline -->
+        <div class="celebration__headline" id="celebration-headline" hidden>
+          <h2 id="celebration-headline-text"></h2>
+          <p id="celebration-subheadline"></p>
+        </div>
+
+        <!-- The cake: blow the candles out one by one -->
+        <div class="cake-block">
+          <p class="celebration__hint" id="candles-hint"></p>
+          <div class="cake" id="cake">
+            <div class="cake__candles" id="candles"></div>
+            <div class="cake__top"></div>
+            <div class="cake__layer cake__layer--1"></div>
+            <div class="cake__layer cake__layer--2"></div>
+            <div class="cake__plate"></div>
+          </div>
+          <p class="celebration__wish" id="wish-done" aria-live="polite" hidden></p>
+        </div>
+
+        <!-- The gift: locked until midnight -->
+        <div class="gift-block">
+          <button class="gift" id="gift" type="button">
+            <span class="gift__lid" aria-hidden="true"><span class="gift__bow"></span></span>
+            <span class="gift__box" aria-hidden="true"><span class="gift__lock">🔒</span></span>
+          </button>
+          <p class="celebration__hint" id="gift-hint" aria-live="polite"></p>
+        </div>
+
+        <!-- The surprise: revealed when the gift opens -->
+        <div class="surprise" id="surprise" hidden>
+          <article class="surprise__letter">
+            <h2 class="surprise__title" id="surprise-title"></h2>
+            <div class="surprise__body" id="surprise-body"></div>
+            <p class="surprise__sign" id="surprise-sign"></p>
+          </article>
+          <figure class="surprise__photo" id="surprise-photo" hidden></figure>
+          <h2 class="promises__title" id="promises-title"></h2>
+          <p class="celebration__hint" id="promises-hint"></p>
+          <ul class="promises" id="promises" role="list"></ul>
+          <h2 class="promises__title" id="photo-heart-title"></h2>
+          <div class="photo-heart" id="photo-heart" role="img"></div>
+          <p class="celebration__hint" id="sky-hint"></p>
+        </div>
+      </div>
+      <!-- After midnight: letters rain and spell her name -->
+      <div class="name-rain" id="name-rain" hidden>
+        <canvas aria-hidden="true"></canvas>
+        <button class="btn btn--ghost name-rain__skip" type="button" data-i18n="skip"></button>
+      </div>
+      <!-- Last ten seconds before midnight -->
+      <div class="final-count" id="final-count" aria-live="assertive" hidden></div>
+    </section>
+
   </main>
 
   <!-- ═════════════ Dialogs ═════════════ -->
@@ -279,6 +354,7 @@
 
   <!-- Today's letter: a floating 💌 button + its dialog (content in js/data.js) -->
   <button class="today-btn" id="today-btn" type="button" aria-haspopup="dialog" hidden></button>
+  <button class="celebrate-btn" id="celebrate-btn" type="button" hidden></button>
   <dialog class="dialog dialog--today" id="today-dialog" aria-labelledby="today-title">
     <div class="dialog__inner">
       <button class="dialog__close" type="button" data-close data-i18n-label="close">
